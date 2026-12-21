@@ -1,0 +1,63 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "FiatMatch Developer Docs",
+  "theme": "mint",
+  "colors": {
+    "primary": "#175CD3",
+    "light": "#4A90E2",
+    "dark": "#0B3B7A"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "index",
+          "introduction"
+        ]
+      },
+      {
+        "group": "Authentication",
+        "pages": [
+          "authentication"
+        ]
+      },
+      {
+        "group": "API Reference",
+        "pages": [
+          "api-reference/corporate",
+          "api-reference/customers",
+          "api-reference/introduction",
+          "api-reference/openapi",
+          "api-reference/payment-links",
+          "api-reference/payouts",
+          "api-reference/recipients",
+          "api-reference/sub-wallet-payment-intents",
+          "api-reference/sub-wallets",
+          "api-reference/transaction-limits",
+          "api-reference/transactions",
+          "api-reference/wallet-payment-intents",
+          "api-reference/wallets",
+          {
+            "group": "Interactive API",
+            "openapi": "openapi/fiatmatch-api.yaml"
+          }
+        ]
+      },
+      {
+        "group": "Integration Guides",
+        "pages": [
+          "sandbox",
+          "errors"
+        ]
+      },
+      {
+        "group": "Resources",
+        "pages": [
+          "API_ENDPOINT_INVENTORY",
+          "API_AUTHENTICATION_AUDIT"
+        ]
+      }
+    ]
+  }
+}

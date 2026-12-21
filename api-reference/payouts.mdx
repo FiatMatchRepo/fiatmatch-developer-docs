@@ -1,0 +1,428 @@
+---
+title: Payouts API
+description: Merchant API key endpoints for payouts.
+---
+
+All requests on this page use your FiatMatch secret key in the `x-api-key` header. Partner examples use the secret key only. Values in request examples are illustrative; replace them with data valid for your account. Values in request examples are illustrative; replace them with data valid for your account.
+
+## POST `/api/v1/payouts/nomba/requery`
+
+Requeries a Nomba transaction using its session ID.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `sessionId` | Required; string; String value. Must not be empty. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/nomba/requery' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "sessionId": "example_value"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/payouts/make-payout`
+
+Creates a payout from a customer sub-wallet or merchant wallet, depending on `fundingSource`.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `customerEmail` | Required; string (email); Must be a valid email address. |
+| `fundingSource` | Optional/conditional; string; allowed: customer_subwallet, merchant_wallet; Optional. |
+| `customerSubWalletCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; Conditionally validated when fundingSource !== 'merchant_wallet'. Optional. |
+| `payoutWalletCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; Conditionally validated when fundingSource === 'merchant_wallet'. Optional. |
+| `amount` | Required; number |
+| `remarks` | Optional/conditional; string; Optional. |
+| `beneficiaryId` | Optional/conditional; string (uuid); Must be a UUID. Optional. |
+| `beneficiaryFirstName` | Required; string; String value. |
+| `beneficiaryLastName` | Required; string; String value. |
+| `beneficiaryCountry` | Required; string; allowed: NG, CA, US, GB, AL, DZ, AD, AR, AU, AT, GG, BD, BE, BJ, BA, BW, BR, BG, BF, CM, TD, CL, CO, CG, CK, CR, HR, CZ, CY, DK, EC, EG, SV, GQ, EE, FO, FI, FR, GF, PF, TF, GA, GM, DE, GH, GI, GR, GL, GP, GT, GN, VA, HU, HK, IS, ID, IE, IM, IL, IT, CI, JM, JP, JE, JO, KE, KI, XK, LV, LI, LT, LU, MY, MT, MQ, YT, MC, ME, MA, NP, NL, NC, NZ, NO, PE, PL, PT, RE, RO, BL, MF, PM, SM, SN, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TZ, TH, TG, TN, TV, UG, UY, VN, WF, ZM |
+| `beneficiaryCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, EUR, BDT, BRL, KHR, CNY, EGP, GHS, HKD, INR, IDR, JPY, MYR, MNT, NPR, PKR, PHP, SGD, KRW, LKR, THB, TRY, UGX, AED, GBP, VND, ALL, DZD, ARS, AUD, XOF, BAM, BWP, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, XPF, GMD, GIP, GTQ, GNF, HUF, ISK, ILS, JMD, JOD, KES, CHF, MAD, NOK, PEN, PLN, RON, RSD, ZAR, SEK, TWD, TZS, TND, UYU, ZMW; Optional. |
+| `beneficiaryIssuerCode` | Optional/conditional; string; Conditionally validated when beneficiaryCountry === 'NG'. String value. |
+| `beneficiaryAccountNumber` | Optional/conditional; string; Conditionally validated when beneficiaryCountry !== 'CA'. String value. Optional. |
+| `beneficiaryEmail` | Optional/conditional; string (email); Conditionally validated when beneficiaryCountry !== 'NG'. Must be a valid email address. |
+| `beneficiarySecurityQuestion` | Optional/conditional; string; Conditionally validated when beneficiaryCountry === 'CA'. String value. |
+| `beneficiarySecurityQuestionAnswer` | Optional/conditional; string; Conditionally validated when beneficiaryCountry === 'CA'. String value. |
+| `merchantReference` | Optional/conditional; string; Optional. String value. |
+| `payoutPurpose` | Required; string; String value. |
+| `customerAndBeneficiaryRelationship` | Required; string; String value. |
+| `bankBranchCode` | Optional/conditional; string; String value. Optional. |
+| `bankIsoCode` | Optional/conditional; string; String value. Optional. |
+| `sourceOfIncome` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryAccountType` | Optional/conditional; number; Optional. |
+| `beneficiaryPurposeCode` | Optional/conditional; string; String value. Optional. |
+| `routingNumber` | Optional/conditional; string; Conditionally validated when country === 'US'. String value. Must not be empty. |
+| `payoutType` | Optional/conditional; string; allowed: INTERAC, EFT, RTP, BANK, WIRE, ACH, WALLET, MOBILE WALLET, PAYNOW, UNIONPAY, CASH, PIX, SWIFTPAY_PESONET, INSTAPAY, SPEI, MOBILE_MONEY, CRYPTO_WALLET; Optional. |
+| `recipientAccountType` | Optional/conditional; string; allowed: CHECKING, SAVINGS, BUSINESS, INDIVIDUAL; Optional. |
+| `beneficiaryIdType` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryIdNumber` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryIdIssuingDate` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryIdExpiryDate` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryAddressLine` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryCity` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryPostalCode` | Optional/conditional; string; String value. Optional. |
+| `transactionQuoteId` | Optional/conditional; string; String value. Optional. |
+| `token` | Optional/conditional; string; String value. Optional. |
+| `linkedCustomerDebit` | Optional/conditional; complex; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/make-payout' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "customerEmail": "customer@example.com",
+    "amount": 100,
+    "beneficiaryFirstName": "Ava",
+    "beneficiaryLastName": "Example",
+    "beneficiaryCountry": "NG",
+    "payoutPurpose": "example_value",
+    "customerAndBeneficiaryRelationship": "example_value",
+    "customerSubWalletCurrency": "NGN",
+    "beneficiaryIssuerCode": "044",
+    "beneficiaryAccountNumber": "1234567890"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/payouts/create-quote`
+
+Creates an exchange quote for payout currencies and countries.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `fromCurrency` | Required; string; String value. |
+| `toCurrency` | Required; string; String value. |
+| `fromCountry` | Required; string; String value. |
+| `toCountry` | Required; string; String value. |
+| `amount` | Required; number |
+| `routingCode` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/create-quote' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "fromCurrency": "USD",
+    "toCurrency": "CAD",
+    "fromCountry": "US",
+    "toCountry": "CA",
+    "amount": 100
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/payouts/validate-customer-beneficiary`
+
+Validate Customer Beneficiary. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `country` | Required; string; allowed: NG |
+| `bankIssuerCode` | Required; string |
+| `bankAccountNumber` | Required; string |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/validate-customer-beneficiary' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "country": "NG",
+    "bankIssuerCode": "044",
+    "bankAccountNumber": "1234567890"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/payouts/get-currency-exchange-rate`
+
+Get Currency Exchange Rate. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `from_currency` | Required; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; String value. |
+| `to_currency` | Required; string; allowed: NGN, CAD, USD, EUR, BDT, BRL, KHR, CNY, EGP, GHS, HKD, INR, IDR, JPY, MYR, MNT, NPR, PKR, PHP, SGD, KRW, LKR, THB, TRY, UGX, AED, GBP, VND, ALL, DZD, ARS, AUD, XOF, BAM, BWP, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, XPF, GMD, GIP, GTQ, GNF, HUF, ISK, ILS, JMD, JOD, KES, CHF, MAD, NOK, PEN, PLN, RON, RSD, ZAR, SEK, TWD, TZS, TND, UYU, ZMW; String value. |
+| `amount` | Required; string |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/get-currency-exchange-rate?from_currency=USD&to_currency=CAD&amount=100' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/payouts/get-issuer-code`
+
+Get Issuer Code. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `countryCode` | Required; string; allowed: NG, CA, US, GB, AL, DZ, AD, AR, AU, AT, GG, BD, BE, BJ, BA, BW, BR, BG, BF, CM, TD, CL, CO, CG, CK, CR, HR, CZ, CY, DK, EC, EG, SV, GQ, EE, FO, FI, FR, GF, PF, TF, GA, GM, DE, GH, GI, GR, GL, GP, GT, GN, VA, HU, HK, IS, ID, IE, IM, IL, IT, CI, JM, JP, JE, JO, KE, KI, XK, LV, LI, LT, LU, MY, MT, MQ, YT, MC, ME, MA, NP, NL, NC, NZ, NO, PE, PL, PT, RE, RO, BL, MF, PM, SM, SN, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TZ, TH, TG, TN, TV, UG, UY, VN, WF, ZM; String value. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/get-issuer-code?countryCode=US' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/payouts/:payoutId`
+
+Retrieves a payout by payout UUID.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `payoutId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/payouts/reference/:merchantReference`
+
+Retrieves a payout by the merchant reference.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `merchantReference` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/payouts/reference/merchant_ref_123' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.

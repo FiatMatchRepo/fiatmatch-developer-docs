@@ -1,0 +1,2378 @@
+---
+title: Corporate API
+description: Merchant API key endpoints for corporate.
+---
+
+All requests on this page use your FiatMatch secret key in the `x-api-key` header. Partner examples use the secret key only. Values in request examples are illustrative; replace them with data valid for your account. Values in request examples are illustrative; replace them with data valid for your account.
+
+## POST `/api/v1/corporate/beneficiaries`
+
+Create Beneficiary. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `type` | Required; string; allowed: individual, business |
+| `address` | Required; object |
+| `paymentMethods` | Required; array |
+| `beneficiaryRelationship` | Required; string; allowed: business_partner, children, colleague, creditor, customer, debtor, director, employee, franchisee, holding_company, self, subsidiary_company, supplier, parents, relative, sibling |
+| `purposeOfPayment` | Required; string; allowed: payroll, operational_expense, vendor_payment, subsidiary_transfer, accounting_services, administrative_expenses, business_profits, business_travel, educational_expenses, employee_salary, family_maintenance_saving, financial_lease, fines_and_penalties, freelancer_payment, hotel_expenses, insurance_premium, interest_on_loans, investment_in_real_estate, investment_in_securities, investment_in_shares, legal_services, medical_expenses, other_personal_services, payment_for_goods_and_services, personal_travel_and_tour, pilgrimage_religious_related, repayment_of_loan, research_and_development_services, tax_payment, telecommunication_services, workers_remittances |
+| `firstName` | Optional/conditional; string; Conditionally validated when type === 'individual'. String value. Must not be empty. Optional. |
+| `lastName` | Optional/conditional; string; Conditionally validated when type === 'individual'. String value. Must not be empty. Optional. |
+| `middleName` | Optional/conditional; string; Optional. String value. |
+| `birthDate` | Optional/conditional; string (date); Conditionally validated when type === 'individual'. Optional. |
+| `fullName` | Optional/conditional; string; Conditionally validated when type === 'business'. String value. Must not be empty. Optional. |
+| `businessRegistrationNumber` | Optional/conditional; string; Conditionally validated when type === 'business'. String value. Must not be empty. Optional. |
+| `businessType` | Optional/conditional; string; allowed: sole_proprietorship, corporation, limited_liability_company, partnership, other; Conditionally validated when type === 'business'. Optional. |
+| `email` | Optional/conditional; string (email); Optional. Must be a valid email address. |
+| `phone` | Optional/conditional; string; Optional. String value. |
+| `merchantId` | Optional/conditional; string (uuid); Optional. Must be a UUID. |
+| `identity` | Optional/conditional; complex; Optional. |
+| `metadata` | Optional/conditional; object; Optional. |
+| `purposeOfPaymentDocument` | Optional/conditional; complex; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/beneficiaries' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "type": "individual",
+    "address": {
+      "street": "example_value",
+      "city": "example_value",
+      "postalCode": "example_value",
+      "country": "US"
+    },
+    "paymentMethods": [
+      {
+        "type": "bank_account",
+        "data": {}
+      }
+    ],
+    "beneficiaryRelationship": "business_partner",
+    "purposeOfPayment": "payroll",
+    "firstName": "Ava",
+    "lastName": "Example",
+    "birthDate": "2026-01-01"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 201,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/beneficiaries`
+
+List Beneficiaries. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/beneficiaries' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/beneficiaries/mesta`
+
+List Mesta Beneficiaries. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `page` | Optional; integer; default: 0; Optional. |
+| `pageSize` | Optional; integer; default: 10; Optional. |
+| `sortBy` | Optional; string; allowed: createdAt, updatedAt; Optional. |
+| `sortOrder` | Optional; string; allowed: ASC, DESC; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/beneficiaries/mesta' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/beneficiaries/:beneficiaryId`
+
+Get Beneficiary. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `beneficiaryId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/beneficiaries/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PATCH `/api/v1/corporate/beneficiaries/:beneficiaryId`
+
+Update Beneficiary. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `beneficiaryId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `type` | Optional/conditional; string; allowed: individual, business; Optional. |
+| `firstName` | Optional/conditional; string; Optional. String value. |
+| `lastName` | Optional/conditional; string; Optional. String value. |
+| `middleName` | Optional/conditional; string; Optional. String value. |
+| `fullName` | Optional/conditional; string; Optional. String value. |
+| `email` | Optional/conditional; string (email); Optional. Must be a valid email address. |
+| `phone` | Optional/conditional; string; Optional. String value. |
+| `birthDate` | Optional/conditional; string (date); Optional. |
+| `address` | Optional/conditional; object; Optional. |
+| `metadata` | Optional/conditional; object; Optional. |
+| `beneficiaryRelationship` | Optional/conditional; string; Optional. String value. |
+| `purposeOfPayment` | Optional/conditional; string; Optional. String value. |
+| `purposeOfPaymentDocument` | Optional/conditional; object; Optional. |
+
+**cURL:**
+
+```bash
+curl --request PATCH \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/beneficiaries/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "type": "individual"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## DELETE `/api/v1/corporate/beneficiaries/:beneficiaryId`
+
+Delete Beneficiary. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `beneficiaryId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request DELETE \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/beneficiaries/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/payouts/quote`
+
+Creates a quote for a corporate payout.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `sourceCurrency` | Required; string; String value. |
+| `targetCurrency` | Required; string; String value. |
+| `transferType` | Optional/conditional; string; allowed: ach, rtp, wire, swift, internal; Optional. String value. |
+| `targetAmount` | Optional/conditional; string; Optional. String value. |
+| `sourceAmount` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payouts/quote' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "sourceCurrency": "USD",
+    "targetCurrency": "CAD"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/payouts/make-direct-payout`
+
+Creates an order from an accepted corporate payout quote.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required; string; String value. Must not be empty. |
+| `paymentMethodId` | Required; string; String value. Must not be empty. |
+| `acceptedQuoteId` | Required; string; String value. Must not be empty. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payouts/make-direct-payout' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "senderId": "11111111-1111-4111-8111-111111111111",
+    "paymentMethodId": "example_value",
+    "acceptedQuoteId": "example_value"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 201,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/payouts/transactions/:transactionId`
+
+Get Direct Payout Transaction. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `transactionId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payouts/transactions/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/payouts/make-payout`
+
+Creates a payout for a corporate customer.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `customerEmail` | Required; string (email); Must be a valid email address. |
+| `fundingSource` | Optional/conditional; string; allowed: customer_subwallet, merchant_wallet; Optional. |
+| `customerSubWalletCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; Conditionally validated when fundingSource !== 'merchant_wallet'. Optional. |
+| `payoutWalletCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; Conditionally validated when fundingSource === 'merchant_wallet'. Optional. |
+| `amount` | Required; number |
+| `remarks` | Optional/conditional; string; Optional. |
+| `beneficiaryId` | Optional/conditional; string (uuid); Must be a UUID. Optional. |
+| `beneficiaryFirstName` | Required; string; String value. |
+| `beneficiaryLastName` | Required; string; String value. |
+| `beneficiaryCountry` | Required; string; allowed: NG, CA, US, GB, AL, DZ, AD, AR, AU, AT, GG, BD, BE, BJ, BA, BW, BR, BG, BF, CM, TD, CL, CO, CG, CK, CR, HR, CZ, CY, DK, EC, EG, SV, GQ, EE, FO, FI, FR, GF, PF, TF, GA, GM, DE, GH, GI, GR, GL, GP, GT, GN, VA, HU, HK, IS, ID, IE, IM, IL, IT, CI, JM, JP, JE, JO, KE, KI, XK, LV, LI, LT, LU, MY, MT, MQ, YT, MC, ME, MA, NP, NL, NC, NZ, NO, PE, PL, PT, RE, RO, BL, MF, PM, SM, SN, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TZ, TH, TG, TN, TV, UG, UY, VN, WF, ZM |
+| `beneficiaryCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, EUR, BDT, BRL, KHR, CNY, EGP, GHS, HKD, INR, IDR, JPY, MYR, MNT, NPR, PKR, PHP, SGD, KRW, LKR, THB, TRY, UGX, AED, GBP, VND, ALL, DZD, ARS, AUD, XOF, BAM, BWP, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, XPF, GMD, GIP, GTQ, GNF, HUF, ISK, ILS, JMD, JOD, KES, CHF, MAD, NOK, PEN, PLN, RON, RSD, ZAR, SEK, TWD, TZS, TND, UYU, ZMW; Optional. |
+| `beneficiaryIssuerCode` | Optional/conditional; string; Conditionally validated when beneficiaryCountry === 'NG'. String value. |
+| `beneficiaryAccountNumber` | Optional/conditional; string; Conditionally validated when beneficiaryCountry !== 'CA'. String value. Optional. |
+| `beneficiaryEmail` | Optional/conditional; string (email); Conditionally validated when beneficiaryCountry !== 'NG'. Must be a valid email address. |
+| `beneficiarySecurityQuestion` | Optional/conditional; string; Conditionally validated when beneficiaryCountry === 'CA'. String value. |
+| `beneficiarySecurityQuestionAnswer` | Optional/conditional; string; Conditionally validated when beneficiaryCountry === 'CA'. String value. |
+| `merchantReference` | Optional/conditional; string; Optional. String value. |
+| `payoutPurpose` | Required; string; String value. |
+| `customerAndBeneficiaryRelationship` | Required; string; String value. |
+| `bankBranchCode` | Optional/conditional; string; String value. Optional. |
+| `bankIsoCode` | Optional/conditional; string; String value. Optional. |
+| `sourceOfIncome` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryAccountType` | Optional/conditional; number; Optional. |
+| `beneficiaryPurposeCode` | Optional/conditional; string; String value. Optional. |
+| `routingNumber` | Optional/conditional; string; Conditionally validated when country === 'US'. String value. Must not be empty. |
+| `payoutType` | Optional/conditional; string; allowed: INTERAC, EFT, RTP, BANK, WIRE, ACH, WALLET, MOBILE WALLET, PAYNOW, UNIONPAY, CASH, PIX, SWIFTPAY_PESONET, INSTAPAY, SPEI, MOBILE_MONEY, CRYPTO_WALLET; Optional. |
+| `recipientAccountType` | Optional/conditional; string; allowed: CHECKING, SAVINGS, BUSINESS, INDIVIDUAL; Optional. |
+| `beneficiaryIdType` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryIdNumber` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryIdIssuingDate` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryIdExpiryDate` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryAddressLine` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryCity` | Optional/conditional; string; String value. Optional. |
+| `beneficiaryPostalCode` | Optional/conditional; string; String value. Optional. |
+| `transactionQuoteId` | Optional/conditional; string; String value. Optional. |
+| `token` | Optional/conditional; string; String value. Optional. |
+| `linkedCustomerDebit` | Optional/conditional; complex; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payouts/make-payout' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "customerEmail": "customer@example.com",
+    "amount": 100,
+    "beneficiaryFirstName": "Ava",
+    "beneficiaryLastName": "Example",
+    "beneficiaryCountry": "NG",
+    "payoutPurpose": "example_value",
+    "customerAndBeneficiaryRelationship": "example_value",
+    "customerSubWalletCurrency": "NGN",
+    "beneficiaryIssuerCode": "044",
+    "beneficiaryAccountNumber": "1234567890"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/payouts/make-recipient-payout`
+
+Creates a payout to a saved corporate recipient.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `amount` | Required; number |
+| `recipientId` | Required; string (uuid); Must be a UUID. |
+| `customerId` | Optional/conditional; string (uuid); Optional. Must be a UUID. |
+| `payoutWalletCurrency` | Required; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW |
+| `payoutType` | Optional/conditional; string; allowed: INTERAC, EFT, RTP, BANK, WIRE, ACH, WALLET, MOBILE WALLET, PAYNOW, UNIONPAY, CASH, PIX, SWIFTPAY_PESONET, INSTAPAY, SPEI, MOBILE_MONEY, CRYPTO_WALLET; Optional. |
+| `beneficiaryCurrency` | Optional/conditional; string; Optional. String value. |
+| `token` | Optional/conditional; string; allowed: USDC, USDT; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payouts/make-recipient-payout' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "amount": 100,
+    "recipientId": "11111111-1111-4111-8111-111111111111",
+    "payoutWalletCurrency": "NGN"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/payment-methods`
+
+List Payment Methods. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `page` | Optional; integer; Optional. |
+| `pageSize` | Optional; integer; Optional. |
+| `sortBy` | Optional; string; allowed: createdAt, updatedAt; Optional. |
+| `sortOrder` | Optional; string; allowed: ASC, DESC; Optional. |
+| `search` | Optional; string; Optional. String value. |
+| `beneficiaryId` | Optional; string; Optional. Must be a UUID. |
+| `type` | Optional; string; allowed: bank_account, pix, swiftpay_pesonet, instapay, spei, mobile_money, crypto_wallet; Optional. |
+| `status` | Optional; string; allowed: compliance_review_required, pending_user_consent, declined, approved, inactive; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payment-methods' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/payment-currency/:paymentMethodId`
+
+Get Payment Currency. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `paymentMethodId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/payment-currency/payment_method_id' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/bank-account`
+
+Trigger Mesta Customer Bank Account. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `currency` | Required; string; String value. Must not be empty. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/bank-account' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "currency": "USD"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/dashboard/sender/stat`
+
+Get Sender Stats. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/dashboard/sender/stat' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/dashboard/beneficiary/stat`
+
+Get Beneficiary Stats. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/dashboard/beneficiary/stat' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/dashboard/balance`
+
+Get Sender Balances By Currency. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/dashboard/balance' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/dashboard/transactions/latest`
+
+Get Latest Transaction. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/dashboard/transactions/latest' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/dashboard/transactions`
+
+List Transactions. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `page` | Optional; integer; default: 1; Optional. |
+| `limit` | Optional; integer; default: 10; Optional. |
+| `status` | Optional; string; Optional. String value. |
+| `sourceCurrency` | Optional; string; Optional. String value. |
+| `targetCurrency` | Optional; string; Optional. String value. |
+| `payoutType` | Optional; string; Optional. String value. |
+| `senderId` | Optional; string; Optional. Must be a UUID. |
+| `beneficiaryId` | Optional; string; Optional. Must be a UUID. |
+| `minAmount` | Optional; number; Optional. |
+| `maxAmount` | Optional; number; Optional. |
+| `startDate` | Optional; string; Optional. |
+| `endDate` | Optional; string; Optional. |
+| `search` | Optional; string; Optional. String value. |
+| `sortBy` | Optional; string; allowed: createdAt, updatedAt, targetAmount; default: createdAt; Optional. |
+| `sortOrder` | Optional; string; allowed: ASC, DESC; default: DESC; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/dashboard/transactions' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/progress`
+
+Get Sender Progress. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `sender` | Optional; string |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/progress' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PATCH `/api/v1/corporate/senders/progress`
+
+Patch Sender Progress. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `Record<string, unknown>` | Controller accepts a body, but field definitions were not established. |
+
+The body type is `Record<string, unknown>` and does not declare field names. A safe JSON payload cannot be derived from the controller type, so this operation is flagged for request schema review.
+
+**cURL:**
+
+```bash
+curl --request PATCH \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/progress' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data @request.json
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders`
+
+Create Sender From Payload. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `type` | Required; string; allowed: individual, business; Type: CorporateSenderType. |
+| `firstName` | Optional/conditional; string; Conditionally validated when type === CorporateSenderType.INDIVIDUAL. String value. Must not be empty. Optional. |
+| `lastName` | Optional/conditional; string; Conditionally validated when type === CorporateSenderType.INDIVIDUAL. String value. Must not be empty. Optional. |
+| `fullName` | Optional/conditional; string; Conditionally validated when type === CorporateSenderType.BUSINESS. String value. Must not be empty. Optional. |
+| `email` | Required; string (email); Must be a valid email address. |
+| `phone` | Required; string |
+| `birthDate` | Optional/conditional; string (date); Conditionally validated when type === CorporateSenderType.INDIVIDUAL. Optional. |
+| `gender` | Optional/conditional; string; allowed: male, female, other; Conditionally validated when type === CorporateSenderType.INDIVIDUAL. Optional. |
+| `occupation` | Optional/conditional; string; allowed: accountant, actor_actress, architect, artist, assistant, auditor, broker, business, chartered_accountant, chef, consultant, customer_service_executive, dentist, designer, doctor, driver, engineer, factory_worker, gardener, government_worker, housekeeping, journalist, judge, labourer, lawyer, librarian, manager, mechanic, musician, nurses, officer, pharmacist, physician, pilot, plumber, police_officer, real_estate_agent, receptionist, researcher, retired, salesman, self_employed, scientist, secretary, security_officer, social_workers, software_developer, supervisor, surveyor, teacher, technician, travel_agent; Conditionally validated when type === CorporateSenderType.INDIVIDUAL. Optional. |
+| `addresses` | Required; array |
+| `identity` | Optional/conditional; complex; Conditionally validated when type === CorporateSenderType.INDIVIDUAL. Optional. |
+| `registrationDate` | Optional/conditional; string (date); Conditionally validated when type === CorporateSenderType.BUSINESS. Optional. |
+| `businessType` | Optional/conditional; string; allowed: sole_proprietorship, partnership, corporation, limited_liability_company, other; Conditionally validated when type === CorporateSenderType.BUSINESS. Optional. |
+| `identificationNumber` | Optional/conditional; string; Conditionally validated when type === CorporateSenderType.BUSINESS. String value. Must not be empty. Optional. |
+| `taxIdentificationNumber` | Optional/conditional; string; Optional. String value. |
+| `websiteUrl` | Optional/conditional; string (uri); Optional. Must be a URL. |
+| `websiteAbsenceReason` | Optional/conditional; string; Conditionally validated when type === CorporateSenderType.BUSINESS && !sender.websiteUrl. String value. Must not be empty. Optional. |
+| `isFinancialInstitution` | Optional/conditional; boolean; Conditionally validated when type === CorporateSenderType.BUSINESS. Optional. |
+| `numberOfEmployees` | Optional/conditional; string; allowed: 1, 2-10, 11-50, 51-200, 201-1000, 1000+, unknown; Conditionally validated when type === CorporateSenderType.BUSINESS. Optional. |
+| `expectedMonthlyVolumeEstimate` | Required; number |
+| `averageTransactionSize` | Required; number |
+| `primaryCounterpartyJurisdictions` | Required; array |
+| `natureOfPayments` | Required; array |
+| `sourceOfFunds` | Required; string; allowed: advance_from_director, advance_from_shareholder, business_income, claims, compensation, financial_support_from_children, financial_support_from_parents, financial_support_from_spouse, freelance_income, gambling, insurance, interest_income, dividend_income, issue_of_bond, issue_of_debenture, issue_of_share, loans, property_investment, rental_income, leasing_income, retirement_funds, salary, saving, sales_of_assets, share_investment, tax_refund, venture_capital |
+| `capabilities` | Optional/conditional; array; Optional. |
+| `metadata` | Optional/conditional; object; Optional. |
+| `middleName` | Optional/conditional; string; Optional. Conditionally validated when type === CorporateSenderType.INDIVIDUAL. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "type": "individual",
+    "email": "customer@example.com",
+    "phone": "+15555550100",
+    "addresses": [
+      {
+        "street": "example_value",
+        "city": "example_value",
+        "postalCode": "example_value",
+        "country": "US"
+      }
+    ],
+    "expectedMonthlyVolumeEstimate": 100,
+    "averageTransactionSize": 100,
+    "primaryCounterpartyJurisdictions": [
+      "https://example.com"
+    ],
+    "natureOfPayments": [
+      "payroll"
+    ],
+    "sourceOfFunds": "advance_from_director"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PATCH `/api/v1/corporate/senders/:senderId`
+
+Update Sender. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `firstName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `lastName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `middleName` | Optional/conditional; string; Optional. String value. |
+| `birthDate` | Optional/conditional; string (date); Optional. |
+| `gender` | Optional/conditional; string; allowed: male, female, other; Optional. |
+| `occupation` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `fullName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `email` | Optional/conditional; string (email); Optional. Must be a valid email address. |
+| `phone` | Optional/conditional; string; Optional. |
+| `addresses` | Optional/conditional; array; Optional. |
+| `registrationDate` | Optional/conditional; string (date); Optional. |
+| `businessType` | Optional/conditional; string; allowed: sole_proprietorship, partnership, corporation, limited_liability_company, other; Optional. |
+| `identificationNumber` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `taxIdentificationNumber` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `websiteUrl` | Optional/conditional; string (uri); Optional. Must be a URL. |
+| `websiteAbsenceReason` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `isFinancialInstitution` | Optional/conditional; boolean; Optional. |
+| `numberOfEmployees` | Optional/conditional; string; allowed: 1, 2-10, 11-50, 51-200, 201-1000, 1000+, unknown; Optional. |
+| `identity` | Optional/conditional; complex; Optional. |
+| `expectedMonthlyVolumeEstimate` | Optional/conditional; number; Optional. |
+| `averageTransactionSize` | Optional/conditional; number; Optional. |
+| `primaryCounterpartyJurisdictions` | Optional/conditional; array; Optional. |
+| `natureOfPayments` | Optional/conditional; array; Optional. |
+| `sourceOfFunds` | Optional/conditional; string; allowed: advance_from_director, advance_from_shareholder, business_income, claims, compensation, financial_support_from_children, financial_support_from_parents, financial_support_from_spouse, freelance_income, gambling, insurance, interest_income, dividend_income, issue_of_bond, issue_of_debenture, issue_of_share, loans, property_investment, rental_income, leasing_income, retirement_funds, salary, saving, sales_of_assets, share_investment, tax_refund, venture_capital; Optional. |
+| `metadata` | Optional/conditional; object; Optional. |
+| `providerCredentials` | Optional/conditional; object; Optional. |
+| `externalRefs` | Optional/conditional; object; Optional. |
+
+**cURL:**
+
+```bash
+curl --request PATCH \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "firstName": "Ava"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/associates`
+
+Create Sender Associate. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required; string (uuid); Must be a UUID. |
+| `roles` | Required; array |
+| `linkedUboId` | Optional/conditional; string (uuid); Optional. Must be a UUID. |
+| `firstName` | Optional/conditional; string; Conditionally validated when !associate.linkedUboId. String value. Must not be empty. Optional. |
+| `lastName` | Optional/conditional; string; Conditionally validated when !associate.linkedUboId. String value. Must not be empty. Optional. |
+| `birthDate` | Optional/conditional; string (date); Conditionally validated when !associate.linkedUboId. Optional. |
+| `email` | Optional/conditional; string (email); Conditionally validated when !associate.linkedUboId. Must be a valid email address. Optional. |
+| `phone` | Optional/conditional; string; Conditionally validated when !associate.linkedUboId. Optional. |
+| `address` | Optional/conditional; complex; Conditionally validated when !associate.linkedUboId. Optional. |
+| `nationality` | Optional/conditional; string; Optional. |
+| `identity` | Optional/conditional; complex; Conditionally validated when !associate.linkedUboId. Optional. |
+| `pepDeclaration` | Optional/conditional; boolean; Optional. |
+| `pepQuestionnaire` | Optional/conditional; object; Optional. |
+| `sofDocument` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReport` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReportFileName` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/associates' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "senderId": "11111111-1111-4111-8111-111111111111",
+    "roles": [
+      "director"
+    ],
+    "firstName": "Ava",
+    "lastName": "Example",
+    "birthDate": "2026-01-01",
+    "email": "customer@example.com",
+    "phone": "+15555550100"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:senderId/documents`
+
+Upload Sender Document. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `type` | Required; string; allowed: business_registration_proof, address_proof, fi_registration_proof, directors_registry |
+| `fileName` | Required; string; String value. Must not be empty. |
+| `blob` | Required; string (byte); Base64-encoded file content. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/documents' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "type": "business_registration_proof",
+    "fileName": "Example",
+    "blob": "aGVsbG8="
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## DELETE `/api/v1/corporate/senders/:senderId/documents/:documentId`
+
+Delete Sender Document. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `documentId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request DELETE \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/documents/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/ubo`
+
+Create Sender Ubo. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required; string (uuid); String value. Must not be empty. Must be a UUID. |
+| `firstName` | Required; string; String value. Must not be empty. |
+| `lastName` | Required; string; String value. Must not be empty. |
+| `email` | Required; string (email); Must be a valid email address. |
+| `phone` | Required; string |
+| `ownershipPercent` | Required; number |
+| `birthDate` | Required; string (date) |
+| `pepDeclaration` | Required; boolean |
+| `nationality` | Optional/conditional; string; Optional. |
+| `identificationNumber` | Optional/conditional; string; Optional. String value. |
+| `address` | Required; object |
+| `identity` | Required; object |
+| `verificationReport` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReportFileName` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/ubo' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "senderId": "11111111-1111-4111-8111-111111111111",
+    "firstName": "Ava",
+    "lastName": "Example",
+    "email": "customer@example.com",
+    "phone": "+15555550100",
+    "ownershipPercent": 100,
+    "birthDate": "2026-01-01",
+    "pepDeclaration": true,
+    "address": {
+      "street": "example_value",
+      "city": "example_value",
+      "postalCode": "example_value",
+      "country": "US"
+    },
+    "identity": {
+      "documentType": "example_value",
+      "countryCode": "US",
+      "documentNumber": "example_value"
+    }
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PATCH `/api/v1/corporate/senders/:senderId/ubos/:uboId`
+
+Update Sender Ubo. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `uboId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `firstName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `lastName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `birthDate` | Optional/conditional; string (date); Optional. |
+| `email` | Optional/conditional; string (email); Optional. Must be a valid email address. |
+| `phone` | Optional/conditional; string; Optional. |
+| `nationality` | Optional/conditional; string; Optional. |
+| `identificationNumber` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `ownershipPercent` | Optional/conditional; number; Optional. |
+| `address` | Optional/conditional; complex; Optional. |
+| `identity` | Optional/conditional; complex; Optional. |
+| `pepDeclaration` | Optional/conditional; boolean; Optional. |
+| `pepQuestionnaire` | Optional/conditional; complex; Optional. |
+| `sofDocument` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReport` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReportFileName` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request PATCH \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/ubos/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "firstName": "Ava"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## DELETE `/api/v1/corporate/senders/:senderId/ubos/:uboId`
+
+Delete Sender Ubo. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `uboId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request DELETE \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/ubos/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PATCH `/api/v1/corporate/senders/:senderId/associates/:associateId`
+
+Update Sender Associate. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `associateId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `roles` | Optional/conditional; array; Optional. |
+| `firstName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `lastName` | Optional/conditional; string; Optional. String value. Must not be empty. |
+| `birthDate` | Optional/conditional; string (date); Optional. |
+| `email` | Optional/conditional; string (email); Optional. Must be a valid email address. |
+| `phone` | Optional/conditional; string; Optional. |
+| `address` | Optional/conditional; complex; Optional. |
+| `nationality` | Optional/conditional; string; Optional. |
+| `identity` | Optional/conditional; complex; Optional. |
+| `pepDeclaration` | Optional/conditional; boolean; Optional. |
+| `pepQuestionnaire` | Optional/conditional; complex; Optional. |
+| `sofDocument` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReport` | Optional/conditional; string (byte); Optional. Base64-encoded file content. |
+| `verificationReportFileName` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request PATCH \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/associates/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "firstName": "Ava"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:senderId/verify`
+
+Verify Sender. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/verify' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders`
+
+List Senders. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `id` | Optional; string; Optional. Must be a UUID. |
+| `status` | Optional; string; allowed: approved, pending, declined, unverified; Optional. |
+| `page` | Optional; integer; default: 1; Optional. |
+| `limit` | Optional; integer; default: 10; Optional. |
+| `sortBy` | Optional; string; allowed: createdAt, updatedAt; Optional. |
+| `sortOrder` | Optional; string; allowed: ASC, DESC; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/mesta`
+
+List Mesta Senders. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `id` | Optional; string; Optional. String value. |
+| `status` | Optional; string; allowed: approved, pending, declined, unverified; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/mesta' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/balances`
+
+Get Sender Balances. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/balances' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/transactions`
+
+Get Sender Transactions. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `sourceCurrency` | Optional; string; Optional. String value. |
+| `acceptedGrossSourceAmount` | Optional; string; Optional. String value. |
+| `status` | Optional; string; allowed: created, awaiting_beneficiary_verification, awaiting_funds, awaiting_funds_timeout, need_review, funds_received, in_progress, sent_to_beneficiary, success, failed, cancelled, refund_in_progress, refunded, payment_submitted, rejected, returned; Optional. |
+| `startDate` | Optional; string; Optional. |
+| `endDate` | Optional; string; Optional. |
+| `targetCurrency` | Optional; string; Optional. String value. |
+| `page` | Optional; integer; Optional. |
+| `pageSize` | Optional; integer; Optional. |
+| `sortBy` | Optional; string; Optional. String value. |
+| `sortOrder` | Optional; string; allowed: asc, desc; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/transactions' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/virtual-bank-accounts/:currency`
+
+Get Sender Virtual Bank Accounts. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `currency` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/virtual-bank-accounts/USD' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:senderId/virtual-bank-accounts/:currency/setup-request`
+
+Create Sender Virtual Bank Account Setup Request. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `currency` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/virtual-bank-accounts/USD/setup-request' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/virtual-bank-accounts/:currency/setup-request`
+
+Get Sender Virtual Bank Account Setup Request. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `currency` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/virtual-bank-accounts/USD/setup-request' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/source-wallet-addresses`
+
+Get Sender Source Wallet Addresses. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `page` | Optional; integer; Optional. |
+| `pageSize` | Optional; integer; Optional. |
+| `sortBy` | Optional; string; allowed: createdAt, updatedAt; Optional. |
+| `sortOrder` | Optional; string; allowed: ASC, DESC; Optional. |
+| `search` | Optional; string; Optional. String value. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/source-wallet-addresses' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/ubos/:uboId`
+
+Get Sender Ubo. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+| `uboId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/ubos/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/verification-links`
+
+Get Sender Verification Links. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `action` | Optional; string; allowed: GENERATE, REGENERATE; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/verification-links' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId/bank-information`
+
+Get Sender Bank Information. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/bank-information' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/corporate/senders/:senderId`
+
+Get Sender. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `senderId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/get-or-create-onboarding`
+
+Get Or Create Onboarding. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required; string (uuid); Must be a UUID. |
+| `isCryptoCustomer` | Optional/conditional; boolean; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/get-or-create-onboarding' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "customerId": "11111111-1111-4111-8111-111111111111"
+  }'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/create-sender`
+
+Create Sender. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/create-sender' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/upload-address-document`
+
+Upload Address Document. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/upload-address-document' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/upload-business-registration`
+
+Upload Business Registration. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/upload-business-registration' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/create-ubos`
+
+Create Ubos. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/create-ubos' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/verify-documents`
+
+Verify Documents. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/verify-documents' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/corporate/senders/:customerId/complete-onboarding`
+
+Complete Onboarding. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `customerId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/corporate/senders/11111111-1111-4111-8111-111111111111/complete-onboarding' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.

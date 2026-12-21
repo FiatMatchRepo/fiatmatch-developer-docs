@@ -1,0 +1,278 @@
+---
+title: Recipients API
+description: Merchant API key endpoints for recipients.
+---
+
+All requests on this page use your FiatMatch secret key in the `x-api-key` header. Partner examples use the secret key only. Values in request examples are illustrative; replace them with data valid for your account. Values in request examples are illustrative; replace them with data valid for your account.
+
+## POST `/api/v1/recipients`
+
+Creates a Mesta beneficiary and then requests verification. For non-crypto recipients, the backend requires supported `relationship` and `sourceOfIncome` values; country-specific bank fields depend on the selected destination. Set `chain` and `walletAddress` to use the stablecoin recipient workflow.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `country` | Required; string; allowed: NG, CA, US, GB, AL, DZ, AD, AR, AU, AT, GG, BD, BE, BJ, BA, BW, BR, BG, BF, CM, TD, CL, CO, CG, CK, CR, HR, CZ, CY, DK, EC, EG, SV, GQ, EE, FO, FI, FR, GF, PF, TF, GA, GM, DE, GH, GI, GR, GL, GP, GT, GN, VA, HU, HK, IS, ID, IE, IM, IL, IT, CI, JM, JP, JE, JO, KE, KI, XK, LV, LI, LT, LU, MY, MT, MQ, YT, MC, ME, MA, NP, NL, NC, NZ, NO, PE, PL, PT, RE, RO, BL, MF, PM, SM, SN, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TZ, TH, TG, TN, TV, UG, UY, VN, WF, ZM |
+| `bankID` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'NG'. String value. Must not be empty. |
+| `bankRoutingNumber` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && (o.country === 'US' \|\| o.country === 'IN'). String value. Must not be empty. |
+| `bankAccountNumber` | Optional/conditional; string; String value. Optional. |
+| `institutionNumber` | Optional/conditional; string; Optional. String value. |
+| `transitNumber` | Optional/conditional; string; Optional. String value. |
+| `bankIsoCode` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && isIsoCodeCountry(o). String value. Must not be empty. |
+| `payoutType` | Optional/conditional; string; allowed: INTERAC, EFT, RTP, BANK, WIRE, ACH, WALLET, MOBILE WALLET, PAYNOW, UNIONPAY, CASH, PIX, SWIFTPAY_PESONET, INSTAPAY, SPEI, MOBILE_MONEY, CRYPTO_WALLET; Conditionally validated when country === 'US' \|\| o.country === 'CA' \|\| isPayoutServiceCountry(o). Must not be empty. |
+| `accountType` | Optional/conditional; string; allowed: CHECKING, SAVINGS, BUSINESS, INDIVIDUAL; Conditionally validated when isBankAccountRecipient(o) && o.country === 'US'. Must not be empty. |
+| `email` | Optional/conditional; string (email); Optional. Must be a valid email address. Must not be empty. |
+| `firstName` | Optional/conditional; string; Optional. String value. |
+| `lastName` | Optional/conditional; string; Optional. String value. |
+| `sourceOfIncome` | Required when `chain` is omitted; allowed: payroll, operational_expense, vendor_payment, subsidiary_transfer, accounting_services, administrative_expenses, business_profits, business_travel, educational_expenses, employee_salary, family_maintenance_saving, financial_lease, fines_and_penalties, freelancer_payment, hotel_expenses, insurance_premium, interest_on_loans, investment_in_real_estate, investment_in_securities, investment_in_shares, legal_services, medical_expenses, other_personal_services, payment_for_goods_and_services, personal_travel_and_tour, pilgrimage_religious_related, repayment_of_loan, research_and_development_services, tax_payment, telecommunication_services, workers_remittances. |
+| `businessRegistrationNumber` | Optional/conditional; string; Optional. String value. |
+| `purposeOfPaymentDocument` | Optional; URL ending in `.pdf`, `.png`, `.jpg`, or `.jpeg`; the service downloads and base64-encodes the file. |
+| `address` | Optional/conditional; string; Conditionally validated when isPayoutServiceCountry(o) && o.country !== 'CA' && o.country !== 'NG'. String value. Must not be empty. |
+| `city` | Optional/conditional; string; Conditionally validated when isPayoutServiceCountry(o) && o.country !== 'CA' && o.country !== 'NG'. String value. Must not be empty. |
+| `state` | Optional/conditional; string; Conditionally validated when isPayoutServiceCountry(o) && o.country !== 'CA' && o.country !== 'NG'. String value. Must not be empty. |
+| `postalCode` | Optional/conditional; string; Conditionally validated when isPayoutServiceCountry(o) && o.country !== 'CA' && o.country !== 'NG'. String value. Must not be empty. |
+| `idType` | Optional/conditional; string; String value. Optional. |
+| `idNumber` | Optional/conditional; string; String value. Optional. |
+| `idIssuingDate` | Optional/conditional; string; String value. Optional. |
+| `idExpiryDate` | Optional/conditional; string; String value. Optional. |
+| `relationship` | Optional/conditional; string; String value. Optional. |
+| `bankName` | Optional/conditional; string; Optional. String value. |
+| `street` | Optional/conditional; string; Optional. String value. |
+| `phoneNumber` | Optional/conditional; string; Optional. String value. |
+| `bankAccountName` | Optional/conditional; string; Optional. String value. |
+| `bankBranchCode` | Optional/conditional; string; Optional. String value. |
+| `bankIssuerCode` | Optional/conditional; string; Optional. String value. |
+| `swiftCode` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && isMestaSepaCountry(o). String value. Must not be empty. |
+| `sortCode` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'GB'. String value. Must not be empty. |
+| `pixKeyId` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'BR'. String value. Must not be empty. |
+| `taxId` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'BR'. String value. Must not be empty. |
+| `targetName` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'MX'. String value. Must not be empty. |
+| `targetBankAccountId` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'MX'. String value. Must not be empty. |
+| `channelSubject` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'PH'. String value. Must not be empty. |
+| `extendInfo` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'PH'. String value. Must not be empty. |
+| `recipientAccountNumber` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'PH'. String value. Must not be empty. |
+| `recipientName` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'PH'. String value. Must not be empty. |
+| `bankId` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && isMestaBankIdCountry(o) && o.country !== 'CA'. String value. Must not be empty. |
+| `mestaAccountType` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && isMestaBankIdCountry(o). String value. Optional. Must not be empty. |
+| `ifscCode` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'IN'. String value. Must not be empty. |
+| `branchCode` | Optional/conditional; string; Optional. String value. |
+| `bankDocumentNumber` | Optional/conditional; string; Conditionally validated when isBankAccountRecipient(o) && o.country === 'AR'. String value. Must not be empty. |
+| `chain` | Optional; allowed: ethereum, solana, polygon, tron. When supplied, uses the stablecoin workflow and requires `walletAddress`. |
+| `walletAddress` | Required with `chain`; the stablecoin workflow trims this value and uses it as the crypto wallet address. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/recipients' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "country": "NG",
+    "bankID": "044",
+    "bankAccountNumber": "1234567890",
+    "payoutType": "BANK",
+    "bankAccountName": "Example Recipient",
+    "relationship": "business_partner",
+    "sourceOfIncome": "vendor_payment"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 201,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PUT `/api/v1/recipients/:recipientId`
+
+Updates a merchant-owned Mesta recipient. `country` is required; other fields are optional and some bank details depend on the recipient country.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `recipientId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `country` | Required; string; allowed: NG, CA, US, GB, AL, DZ, AD, AR, AU, AT, GG, BD, BE, BJ, BA, BW, BR, BG, BF, CM, TD, CL, CO, CG, CK, CR, HR, CZ, CY, DK, EC, EG, SV, GQ, EE, FO, FI, FR, GF, PF, TF, GA, GM, DE, GH, GI, GR, GL, GP, GT, GN, VA, HU, HK, IS, ID, IE, IM, IL, IT, CI, JM, JP, JE, JO, KE, KI, XK, LV, LI, LT, LU, MY, MT, MQ, YT, MC, ME, MA, NP, NL, NC, NZ, NO, PE, PL, PT, RE, RO, BL, MF, PM, SM, SN, RS, SG, SK, SI, ZA, KR, ES, LK, SE, CH, TW, TZ, TH, TG, TN, TV, UG, UY, VN, WF, ZM |
+| `bankID` | Optional/conditional; string; String value. Optional. |
+| `bankRoutingNumber` | Optional/conditional; string; String value. Optional. |
+| `bankAccountNumber` | Optional/conditional; string; Optional. |
+| `institutionNumber` | Optional/conditional; string; String value. Optional. |
+| `transitNumber` | Optional/conditional; string; String value. Optional. |
+| `bankIsoCode` | Optional/conditional; string; String value. Optional. |
+| `payoutType` | Optional/conditional; string; allowed: INTERAC, EFT, RTP, BANK, WIRE, ACH, WALLET, MOBILE WALLET, PAYNOW, UNIONPAY, CASH, PIX, SWIFTPAY_PESONET, INSTAPAY, SPEI, MOBILE_MONEY, CRYPTO_WALLET; Optional. |
+| `accountType` | Optional/conditional; string; String value. Optional. |
+| `email` | Optional/conditional; string (email); Must be a valid email address. Optional. |
+| `firstName` | Optional/conditional; string; Optional. String value. |
+| `lastName` | Optional/conditional; string; Optional. String value. |
+| `sourceOfIncome` | Optional/conditional; string; Optional. String value. |
+| `address` | Optional/conditional; string; String value. Optional. |
+| `city` | Optional/conditional; string; String value. Optional. |
+| `state` | Optional/conditional; string; String value. Optional. |
+| `postalCode` | Optional/conditional; string; String value. Optional. |
+| `idType` | Optional/conditional; string; String value. Optional. |
+| `idNumber` | Optional/conditional; string; String value. Optional. |
+| `idIssuingDate` | Optional/conditional; string; String value. Optional. |
+| `idExpiryDate` | Optional/conditional; string; String value. Optional. |
+| `relationship` | Optional/conditional; string; String value. Optional. |
+| `bankName` | Optional/conditional; string; Optional. String value. |
+| `street` | Optional/conditional; string; Optional. String value. |
+| `phoneNumber` | Optional/conditional; string; Optional. String value. |
+| `bankAccountName` | Optional/conditional; string; Optional. String value. |
+| `bankBranchCode` | Optional/conditional; string; Optional. String value. |
+| `bankIssuerCode` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request PUT \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/recipients/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "country": "NG",
+    "bankID": "044",
+    "bankAccountNumber": "1234567890",
+    "firstName": "Ava",
+    "lastName": "Example"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 201,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/recipients`
+
+Get Recipients. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `page` | Optional; integer; default: 1; Optional. |
+| `limit` | Optional; integer; default: 10; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/recipients' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/recipients/list`
+
+Get List. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/recipients/list' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.

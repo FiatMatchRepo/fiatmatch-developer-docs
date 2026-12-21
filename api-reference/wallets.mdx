@@ -1,0 +1,454 @@
+---
+title: Wallets API
+description: Merchant API key endpoints for wallets.
+---
+
+All requests on this page use your FiatMatch secret key in the `x-api-key` header. Partner examples use the secret key only. Values in request examples are illustrative; replace them with data valid for your account. Values in request examples are illustrative; replace them with data valid for your account.
+
+## GET `/api/v1/wallets/funding-details`
+
+Get Mesta User Funding Details. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/funding-details' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/wallets`
+
+Get Wallets. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/wallets/consumer-app/available-currencies`
+
+Get Consumer Available Currencies. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/consumer-app/available-currencies' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/wallets/validate-transfer`
+
+Validate Transfer Beneficiary. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `fromWalletId` | Required; string; String value. Must not be empty. |
+| `toWalletId` | Required; string; String value. Must not be empty. |
+| `amount` | Required; number |
+| `currency` | Optional/conditional; string; allowed: USD, CAD, NGN; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/validate-transfer' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "fromWalletId": "11111111-1111-4111-8111-111111111111",
+    "toWalletId": "11111111-1111-4111-8111-111111111111",
+    "amount": 100
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/wallets/transfer`
+
+Transfers funds between wallets.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `otp` | Optional/conditional; number; Optional. |
+| `senderType` | Optional/conditional; string; allowed: merchant, customer; Optional. |
+| `receiverType` | Optional/conditional; string; allowed: merchant, customer; Optional. |
+| `fromWalletId` | Required; string; String value. Must not be empty. |
+| `toWalletId` | Required; string; String value. Must not be empty. |
+| `amount` | Required; number |
+| `linkedCustomerDebit` | Optional/conditional; complex; Optional. |
+| `currency` | Optional/conditional; string; allowed: USD, CAD, NGN; Optional. |
+| `description` | Optional/conditional; string; Optional. String value. |
+| `merchantReference` | Optional/conditional; string; Optional. String value. |
+| `saveRecipient` | Optional/conditional; boolean; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/transfer' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "fromWalletId": "11111111-1111-4111-8111-111111111111",
+    "toWalletId": "11111111-1111-4111-8111-111111111111",
+    "amount": 100
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/wallets/validate-cross-currency-transfer`
+
+Validate Cross Currency Transfer. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `fromWalletId` | Required; string; String value. Must not be empty. |
+| `toWalletId` | Required; string; String value. Must not be empty. |
+| `amount` | Optional/conditional; number; Optional. |
+| `description` | Required; string; String value. Must not be empty. |
+| `linkedCustomerDebit` | Optional/conditional; complex; Optional. |
+| `merchantReference` | Optional/conditional; string; String value. Optional. |
+| `quoteId` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/validate-cross-currency-transfer' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "fromWalletId": "11111111-1111-4111-8111-111111111111",
+    "toWalletId": "11111111-1111-4111-8111-111111111111",
+    "description": "example_value"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## POST `/api/v1/wallets/cross-currency-transfer`
+
+Transfers funds between wallets in different currencies.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `fromWalletId` | Required; string; String value. Must not be empty. |
+| `toWalletId` | Required; string; String value. Must not be empty. |
+| `amount` | Optional/conditional; number; Optional. |
+| `description` | Required; string; String value. Must not be empty. |
+| `linkedCustomerDebit` | Optional/conditional; complex; Optional. |
+| `merchantReference` | Optional/conditional; string; String value. Optional. |
+| `quoteId` | Optional/conditional; string; Optional. String value. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/cross-currency-transfer' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "fromWalletId": "11111111-1111-4111-8111-111111111111",
+    "toWalletId": "11111111-1111-4111-8111-111111111111",
+    "description": "example_value"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/wallets/:walletId`
+
+Get Wallet. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `walletId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/wallets/:walletId/transactions`
+
+Get Wallet Transactions. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `walletId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets/11111111-1111-4111-8111-111111111111/transactions' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.

@@ -1,0 +1,99 @@
+---
+title: Transactions API
+description: Merchant API key endpoints for transactions.
+---
+
+All requests on this page use your FiatMatch secret key in the `x-api-key` header. Partner examples use the secret key only. Values in request examples are illustrative; replace them with data valid for your account. Values in request examples are illustrative; replace them with data valid for your account.
+
+## GET `/api/v1/transactions`
+
+Get Transactions. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+| Name | Details |
+|---|---|
+| `trxType` | Optional; string; allowed: wallet-funding, payout, subwallet-funding; Optional. |
+| `trxRef` | Optional; string; Optional. String value. |
+| `status` | Optional; string; allowed: pending, completed, declined, failed; Optional. |
+| `search` | Optional; string; Optional. String value. |
+| `startDate` | Optional; string; Optional. |
+| `endDate` | Optional; string; Optional. |
+| `currency` | Optional; string; Optional. String value. |
+| `wallet` | Optional; string; Optional. String value. |
+| `subwallet` | Optional; string; Optional. String value. |
+| `page` | Optional; integer; default: 1; Optional. |
+| `limit` | Optional; integer; default: 10; Optional. |
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/transactions' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+The controller or service returns this payload directly. Its exact schema is flagged for review in the OpenAPI specification; no response fields are inferred here.
+
+
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/transactions/:transactionId`
+
+Get Transaction. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `transactionId` | Required path parameter; uuid |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/transactions/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.

@@ -1,0 +1,164 @@
+---
+title: Sub-wallet-payment-intents API
+description: Merchant API key endpoints for sub-wallet-payment-intents.
+---
+
+All requests on this page use your FiatMatch secret key in the `x-api-key` header. Partner examples use the secret key only. Values in request examples are illustrative; replace them with data valid for your account. Values in request examples are illustrative; replace them with data valid for your account.
+
+## POST `/api/v1/sub-wallet-payment-intents`
+
+Creates a payment intent for a customer sub-wallet.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+None.
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `destinationSubWalletId` | Optional/conditional; string (uuid); Optional. Must be a UUID. |
+| `destinationWalletCurrency` | Optional/conditional; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; Optional. String value. |
+| `customerEmail` | Optional/conditional; string (email); Optional. Must be a valid email address. |
+| `destinationSubWalletAmount` | Required; number |
+| `paymentOption` | Required; string; allowed: bankTransfer, emailTransfer, EFT; String value. |
+| `paymentCurrency` | Required; string; allowed: NGN, CAD, USD, USDC, USDT, GBP, ALL, DZD, EUR, ARS, AUD, BDT, XOF, BAM, BWP, BRL, BGN, XAF, CLP, COP, NZD, CRC, CZK, DKK, EGP, XPF, GMD, GHS, GIP, GTQ, GNF, HUF, HKD, ISK, IDR, ILS, JMD, JPY, JOD, KES, CHF, MYR, MAD, NPR, NOK, PEN, PLN, RON, RSD, SGD, ZAR, KRW, LKR, SEK, TWD, TZS, THB, TND, UGX, UYU, VND, ZMW; String value. |
+| `sourceAccountHolderName` | Required; string; String value. |
+| `referenceNumber` | Required; string; String value. |
+| `narration` | Optional/conditional; string; Optional. String value. |
+| `metadata` | Optional/conditional; object; Optional. |
+
+**cURL:**
+
+```bash
+curl --request POST \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/sub-wallet-payment-intents' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "destinationSubWalletAmount": 100,
+    "paymentOption": "bankTransfer",
+    "paymentCurrency": "NGN",
+    "sourceAccountHolderName": "Example",
+    "referenceNumber": "merchant_ref_123"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 201,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## PATCH `/api/v1/sub-wallet-payment-intents/:subWalletPaymentIntentId`
+
+Update Wallet Payment Intent Status. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `subWalletPaymentIntentId` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+| Name | Details |
+|---|---|
+| `status` | Required; string; allowed: transferMade; String value. |
+
+**cURL:**
+
+```bash
+curl --request PATCH \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/sub-wallet-payment-intents/11111111-1111-4111-8111-111111111111' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "status": "transferMade"
+  }'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.
+
+## GET `/api/v1/sub-wallet-payment-intents/reference/:referenceNumber`
+
+Find By Reference Number. See the request schema and implementation notes below for this operation.
+
+**Authentication:** Secret key (`x-api-key`).
+
+**Required headers:** `x-api-key`. Add `Content-Type: application/json` when sending a request body.
+
+**Path parameters:**
+
+| Name | Details |
+|---|---|
+| `referenceNumber` | Required path parameter; string |
+
+**Query parameters:**
+
+None.
+
+**Request body fields:**
+
+No request body is read by this controller method.
+
+**cURL:**
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/sub-wallet-payment-intents/reference/merchant_ref_123' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+**Success response:**
+
+Envelope example only; the `data` object is a placeholder for the operation-specific payload. The field-level response schema is marked for review in OpenAPI.
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Endpoint-specific success message",
+  "data": {}
+}
+```
+
+**Errors and conditions:** API-key validation returns 401 for a missing, invalid, inactive, or KYB-incomplete merchant. If the IP allowlist check is enabled, a request from a non-allowlisted address returns 403. DTO and path validation can return 400. Business and downstream errors are endpoint-specific; see the OpenAPI response codes and review note.

@@ -1,0 +1,13 @@
+---
+title: Errors
+description: Common authentication and request errors.
+---
+
+## Authentication errors
+
+- `401`: key missing or invalid, or merchant account is inactive or has incomplete KYB.
+- `403`: the request IP is blocked when API credential IP allowlist checking is enabled.
+
+## Request errors
+
+Body DTOs and UUID path parameters use Nest validation. A validation failure can return `400`. Business validation and downstream provider errors are endpoint-specific. The current controllers do not use one consistent error envelope, so inspect each operation's response description in the OpenAPI file.

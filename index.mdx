@@ -1,0 +1,27 @@
+---
+title: FiatMatch Merchant API
+description: Integrate server-to-server with FiatMatch merchant APIs.
+---
+
+FiatMatch exposes APIs for merchant customer management, wallets, payment intents, payouts, recipient management, payment links, and corporate sender and beneficiary workflows. This reference is generated from the backend route and middleware implementation.
+
+## Environments
+
+- Sandbox: `https://business-sandbox-api.fiatmatch.com`
+- Live: `https://business-api.fiatmatch.com`
+
+## Make a request
+
+```bash
+curl --request GET \
+  --url 'https://business-sandbox-api.fiatmatch.com/api/v1/wallets' \
+  --header 'x-api-key: YOUR_FIATMATCH_SECRET_KEY'
+```
+
+Use the secret key associated with the environment. The route reference and generated OpenAPI file list only endpoints that are bound to the secret-key or secret-key-or-token middleware.
+
+## Start here
+
+1. [Authenticate with a secret key](/authentication)
+2. [Browse the API reference](/api-reference/introduction)
+3. [Read the endpoint inventory](/API_ENDPOINT_INVENTORY)
