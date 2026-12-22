@@ -27,4 +27,4 @@ Set `FIATMATCH_BASE_URL` to one of the environment URLs above and store the secr
 
 A missing or invalid secret key returns an authentication error. Other access restrictions may return a permission error; see the response body for the endpoint-specific message.
 
-See [API endpoint inventory](API_ENDPOINT_INVENTORY.md) for the merchant routes covered by these docs.
+See [API endpoint inventory](/API_ENDPOINT_INVENTORY) for the merchant routes covered by these docs.
